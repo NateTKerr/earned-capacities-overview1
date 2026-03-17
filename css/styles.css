@@ -1,0 +1,886 @@
+/* ============================================
+   ECF Website — Styles
+   Human Gravity | Earned Capacities Framework
+   ============================================ */
+
+/* --- Variables --- */
+:root {
+  --indigo:        #1B2640;
+  --madder:        #B83A2E;
+  --washed-indigo: #5C6E8A;
+  --cotton:        #EDE4D3;
+  --white:         #FFFFFF;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--indigo);
+  background-color: var(--cotton);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; }
+
+a {
+  color: var(--madder);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- Typography --- */
+.overline {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--madder);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--indigo);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.3;
+  color: var(--indigo);
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--indigo);
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.12;
+}
+
+.subheading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.pull-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  color: var(--madder);
+  line-height: 1.5;
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--washed-indigo);
+}
+
+/* --- Layout Helpers --- */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.text-center { text-align: center; }
+.text-narrow { max-width: 680px; margin-left: auto; margin-right: auto; }
+.text-medium { max-width: 700px; margin-left: auto; margin-right: auto; }
+
+/* --- Scroll Animations --- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.25s; }
+.stagger-3 { transition-delay: 0.4s; }
+.stagger-4 { transition-delay: 0.55s; }
+.stagger-5 { transition-delay: 0.7s; }
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--cotton);
+  border-bottom: 1px solid var(--indigo);
+  padding: 0.9rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-size: 1.15rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark-human {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--indigo);
+}
+
+.wordmark-gravity {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--indigo);
+}
+
+.wordmark-dot {
+  color: var(--madder);
+  font-size: 1.4em;
+  vertical-align: baseline;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--indigo);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--madder);
+  text-decoration: none;
+}
+
+/* ============================================
+   SECTION 1 — THE DILEMMA OPEN
+   ============================================ */
+.section-dilemma {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--indigo);
+  padding: 6rem 2rem 4rem;
+  text-align: center;
+}
+
+.section-dilemma .overline {
+  margin-bottom: 1.5rem;
+}
+
+.section-dilemma .display-heading {
+  color: var(--white);
+  max-width: 880px;
+  margin: 0 auto 2rem;
+}
+
+.section-dilemma .subheading {
+  color: var(--cotton);
+  max-width: 740px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+}
+
+.section-dilemma .body-text {
+  color: var(--cotton);
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+.anchor-prompt {
+  color: var(--madder);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.anchor-prompt a {
+  color: var(--madder);
+  text-decoration: none;
+}
+
+.anchor-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   SECTION 2 — THE HANDOFF
+   ============================================ */
+.section-handoff {
+  background: var(--cotton);
+  padding: 6rem 2rem;
+}
+
+.section-handoff .section-header {
+  margin-bottom: 3rem;
+}
+
+.handoff-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.handoff-text .opening-paragraph {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.force-block {
+  margin-bottom: 2.5rem;
+}
+
+.force-block h2 {
+  margin-bottom: 0.8rem;
+}
+
+.force-block p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.callout-box {
+  background: var(--indigo);
+  border-left: 4px solid var(--madder);
+  padding: 2.2rem 2rem;
+  border-radius: 2px;
+  position: sticky;
+  top: 5rem;
+}
+
+.callout-box .pull-quote {
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.callout-box .caption {
+  color: var(--washed-indigo);
+}
+
+/* ============================================
+   SECTION 3 — THE EARNED CAPACITIES
+   ============================================ */
+.section-capacities {
+  background: var(--cotton);
+  padding: 6rem 2rem;
+  border-top: 1px solid rgba(27, 38, 64, 0.08);
+}
+
+.section-capacities .section-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-capacities .section-header h1 {
+  margin-top: 0.5rem;
+}
+
+.section-capacities .intro-text {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.cluster-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.cluster-header {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--indigo);
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--madder);
+  margin-bottom: 1rem;
+}
+
+.capacity-card {
+  background: var(--indigo);
+  color: var(--white);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.6rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.capacity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 38, 64, 0.25);
+}
+
+.capacity-card-front {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.capacity-card-number {
+  font-size: 0.7rem;
+  opacity: 0.5;
+  margin-right: 0.4rem;
+}
+
+.capacity-card-back {
+  background: var(--cotton);
+  color: var(--indigo);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: 0 1.2rem;
+  margin: 0 -1.2rem;
+}
+
+.capacity-card.is-flipped .capacity-card-back {
+  max-height: 200px;
+  padding: 0.8rem 1.2rem;
+}
+
+/* --- Three Returns Strip --- */
+.three-returns {
+  background: var(--indigo);
+  padding: 3rem 2rem;
+}
+
+.three-returns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.return-item .overline {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.return-item p {
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ============================================
+   SECTION 4 — THE TRADE-OFF IN PRACTICE
+   ============================================ */
+.section-tradeoff {
+  padding: 6rem 2rem;
+}
+
+.section-tradeoff .section-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-tradeoff .section-header h1 {
+  margin-top: 0.5rem;
+}
+
+.section-tradeoff .intro-text {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.tradeoff-card {
+  padding: 2.5rem 2rem;
+  margin-bottom: 0;
+}
+
+.tradeoff-card:nth-child(odd) {
+  background: var(--cotton);
+}
+
+.tradeoff-card:nth-child(even) {
+  background: #edf0f5;
+}
+
+.tradeoff-card h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--indigo);
+}
+
+.tradeoff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tradeoff-table thead th {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--indigo);
+}
+
+.tradeoff-table thead th:first-child {
+  color: var(--washed-indigo);
+}
+
+.tradeoff-table thead th:last-child {
+  color: var(--madder);
+}
+
+.tradeoff-table td {
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(27, 38, 64, 0.1);
+}
+
+.tradeoff-table td:first-child {
+  width: 50%;
+}
+
+.tradeoff-closing {
+  text-align: center;
+  padding: 3rem 2rem 0;
+}
+
+/* ============================================
+   SECTION 5 — GO DEEPER
+   ============================================ */
+.section-deeper {
+  background: var(--indigo);
+  padding: 6rem 2rem;
+}
+
+.section-deeper .section-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-deeper .section-header h1 {
+  color: var(--white);
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.section-deeper .section-subhead {
+  text-align: center;
+  color: var(--washed-indigo);
+  font-size: 1.05rem;
+  margin-bottom: 3rem;
+}
+
+.pathway-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.pathway-card {
+  background: var(--cotton);
+  border-radius: 3px;
+  overflow: hidden;
+  border-top: 3px solid var(--madder);
+  transition: box-shadow 0.3s ease;
+}
+
+.pathway-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card-trigger {
+  padding: 2rem;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--indigo);
+  font-family: inherit;
+  position: relative;
+}
+
+.card-trigger .overline {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.card-trigger h2 {
+  margin-bottom: 0.5rem;
+}
+
+.card-trigger .card-desc {
+  color: var(--washed-indigo);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.card-trigger::after {
+  content: '+';
+  position: absolute;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: var(--madder);
+  font-weight: 300;
+  transition: transform 0.3s ease;
+}
+
+.pathway-card.is-open .card-trigger::after {
+  content: '−';
+}
+
+.pathway-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.pathway-card.is-open .pathway-content {
+  max-height: 8000px;
+}
+
+.pathway-inner {
+  padding: 0 2rem 2rem;
+  color: var(--indigo);
+}
+
+/* --- 5A: Cluster accordions --- */
+.cluster-accordion {
+  margin-bottom: 1.5rem;
+}
+
+.cluster-toggle {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--indigo);
+  border-bottom: 1px solid rgba(27, 38, 64, 0.15);
+  position: relative;
+}
+
+.cluster-toggle::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  font-size: 1.2rem;
+  color: var(--madder);
+  font-weight: 300;
+}
+
+.cluster-accordion.is-open .cluster-toggle::after {
+  content: '−';
+}
+
+.cluster-inner {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.cluster-accordion.is-open .cluster-inner {
+  max-height: 5000px;
+}
+
+.capacity-accordion {
+  padding-left: 1rem;
+  border-left: 2px solid rgba(27, 38, 64, 0.08);
+  margin: 0.6rem 0;
+}
+
+.capacity-toggle {
+  display: block;
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  padding: 0.6rem 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--indigo);
+}
+
+.capacity-toggle:hover {
+  color: var(--madder);
+}
+
+.capacity-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  padding-left: 0.5rem;
+}
+
+.capacity-accordion.is-open .capacity-detail {
+  max-height: 600px;
+}
+
+.capacity-detail-item {
+  margin-bottom: 0.8rem;
+}
+
+.capacity-detail-item strong {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--madder);
+  margin-bottom: 0.2rem;
+}
+
+.capacity-detail-item p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* --- 5B: Tabs --- */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(27, 38, 64, 0.15);
+}
+
+.tab-btn {
+  border: none;
+  background: none;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--washed-indigo);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn.is-active {
+  color: var(--indigo);
+  border-bottom-color: var(--madder);
+}
+
+.tab-btn:hover {
+  color: var(--indigo);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+.tab-panel h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.tab-panel p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.tab-panel strong {
+  color: var(--indigo);
+}
+
+/* --- 5C content --- */
+.pathway-inner h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.pathway-inner p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.pathway-inner ul {
+  margin: 0.5rem 0 1rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.pathway-inner ul li {
+  margin-bottom: 0.4rem;
+}
+
+.pathway-inner .pull-quote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--madder);
+  font-style: italic;
+}
+
+/* ============================================
+   SECTION 6 — FOOTER
+   ============================================ */
+.site-footer {
+  background: var(--indigo);
+  padding: 3rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-inner .wordmark {
+  font-size: 1rem;
+}
+
+.footer-inner .wordmark-human,
+.footer-inner .wordmark-gravity {
+  color: var(--white);
+}
+
+.site-footer .fine-print {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.75rem;
+  color: var(--washed-indigo);
+}
+
+/* ============================================
+   RESPONSIVE (basic)
+   ============================================ */
+@media (max-width: 860px) {
+  .handoff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .callout-box {
+    position: static;
+  }
+
+  .cluster-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .three-returns-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    padding: 0.7rem 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+  }
+
+  .section-dilemma {
+    padding: 5rem 1.2rem 3rem;
+  }
+
+  .tradeoff-table td {
+    font-size: 0.88rem;
+    padding: 0.6rem 0.5rem;
+  }
+}
